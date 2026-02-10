@@ -1,6 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { examplePublishableLibrary } from '@nx-demo-org/example-javascript-library';
+import { examplePublishableLibrary, toTitleCase, truncate, slugify } from '@nx-demo-org/example-javascript-library';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],
@@ -8,5 +8,8 @@ import { examplePublishableLibrary } from '@nx-demo-org/example-javascript-libra
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal(examplePublishableLibrary());
+  protected readonly title = signal(toTitleCase(examplePublishableLibrary()));
+  protected readonly subtitle = signal(toTitleCase('congratulations! your app is running'));
+  protected readonly slug = signal(slugify(examplePublishableLibrary()));
+  protected readonly truncatedTitle = computed(() => truncate(this.title(), 20));
 }
